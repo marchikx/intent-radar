@@ -1,10 +1,10 @@
-# Intent Radar (portfolio)
+# Intent Radar
 
 [![CI](https://github.com/marchikx/intent-radar/actions/workflows/ci.yml/badge.svg)](https://github.com/marchikx/intent-radar/actions/workflows/ci.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 Small, **offline** Python library that turns Ashby-style job JSON into normalized leads, runs transparent rule gates, scores intent 0–100, and emits an **evidence passport** (quotes from the source document only).
 
-No live scraping, no client data, no production integrations — suitable for demos and technical interviews.
+Runs fully offline from JSON input: no scraping and no network calls.
 
 ## Demo
 
@@ -40,7 +40,7 @@ flowchart LR
 
 - **Rule gates vs ML:** Explainable PASS/FAIL and fixed weights — not adaptive ranking (intentional for auditability).
 - **Fixtures only:** CI-safe and fast; live Ashby API collection is a separate adapter, not in this repo.
-- **Portfolio scope:** Small library surface — wiring schedulers and CRM export is left to the hiring team's stack.
+- **Scope:** Small library surface — schedulers and CRM export live in the calling stack.
 
 ---
 
@@ -78,17 +78,11 @@ make verify
 
 ---
 
-## Portfolio / Hire Me
+## Design notes
 
-This repo shows how I structure **evidence-first** lead qualification:
-
-- Gates are pure functions with explicit PASS/FAIL
-- Scores are explainable (weights per gate)
-- Passports separate **source quotes** from **inference**
-
-If you are hiring for backend automation, integrations, or data pipelines — this is the kind of small, testable module I ship before wiring network collectors.
-
-**Contact:** open an issue on the GitHub repo or reach out via the profile linked from this portfolio.
+- Gates are pure functions with an explicit PASS/FAIL result.
+- Scores are explainable: each gate carries its own weight.
+- Passports keep **source quotes** separate from **inference**.
 
 ---
 
